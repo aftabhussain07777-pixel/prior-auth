@@ -32,10 +32,11 @@
   button:disabled{opacity:.5;cursor:wait}
   pre{white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line);
       border-radius:8px;padding:12px;font-family:var(--mono);font-size:11.5px;color:#c8d0dc;margin:0}
-  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px}
-  .metric{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+  .metric{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
   .metric .k{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
-  .metric .v{font-family:var(--mono);font-size:15px;margin-top:2px}
+  .metric .v{font-family:var(--mono);font-size:15px;margin-top:2px;overflow-wrap:anywhere}
+  .metric .sub{color:var(--muted);font-size:10.5px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
   table{width:100%;border-collapse:collapse;margin:6px 0 18px}
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px}
   th{color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
@@ -143,16 +144,25 @@ async function run(){
 function render(t){
   const g = t.grade || {passed:false, failures:[]};
   const u = t.usage || {};
+
+  // redaction comes back as {KIND: count}. Show a total and a readable breakdown.
+  const red = t.redaction || {};
+  const redEntries = Object.entries(red).filter(([,v]) => Number(v) > 0);
+  const redTotal = redEntries.reduce((a,[,v]) => a + Number(v), 0);
+  const redDetail = redEntries.length
+    ? redEntries.map(([k,v]) => `${v} ${k.toLowerCase().replace(/_/g,' ')}`).join(' · ')
+    : 'none found';
+
   $('#metrics').style.display = 'grid';
   $('#metrics').innerHTML = [
-    ['latency', t.latency_ms + ' ms'],
-    ['tokens in', u.prompt_tokens ?? 0],
-    ['tokens out', u.completion_tokens ?? 0],
-    ['cost (actual)', '$' + Number(u.cost_usd ?? 0).toFixed(4)],
-    ['cost (parity)', '$' + Number(t.parity_cost_usd ?? 0).toFixed(4)],
-    ['turns', t.turns ?? 0],
-    ['phi scrubbed', JSON.stringify(t.redaction || {})],
-  ].map(([k,v]) => `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+    ['latency', t.latency_ms + ' ms', ''],
+    ['tokens in', u.prompt_tokens ?? 0, ''],
+    ['tokens out', u.completion_tokens ?? 0, ''],
+    ['cost (actual)', '$' + Number(u.cost_usd ?? 0).toFixed(4), 'free tier'],
+    ['cost (parity)', '$' + Number(t.parity_cost_usd ?? 0).toFixed(4), 'estimate'],
+    ['turns', t.turns ?? 0, ''],
+    ['phi scrubbed', redTotal, redDetail],
+  ].map(([k,v,sub]) => `<div class="metric"><div class="k">${k}</div><div class="v">${esc(v)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>`).join('');
 
   const fields = Object.entries(t.fields || {});
   const rows = fields.length ? fields.map(([k,v]) => `
