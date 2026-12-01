@@ -4,11 +4,14 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import tempfile
 import time
 import uuid
 from typing import Any
 
-DB_PATH = os.getenv("DB_PATH", os.path.join(os.path.dirname(__file__), "..", "runs.db"))
+# Container hosts (HF Spaces, Render) may run as a non-root user, so never
+# default to a path next to the code. /tmp is writable everywhere.
+DB_PATH = os.getenv("DB_PATH") or os.path.join(tempfile.gettempdir(), "prior_auth.db")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (

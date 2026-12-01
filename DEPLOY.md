@@ -1,60 +1,122 @@
 # Deploy
 
-The app is one container serving both the API and the page. Three options, in
-order of how little you have to do.
+The app is one container serving both the API and the page. Two accounts are
+worth creating; pick one.
 
-## A. Render (recommended)
+---
 
-1. Push this folder to a GitHub repo.
-2. Render → **New → Blueprint** → select the repo. `render.yaml` is picked up.
-3. Set `OPENROUTER_API_KEY` in the dashboard (it is marked `sync: false`, so it is
-   never committed).
-4. Deploy. Health check is `/api/health`.
+## Option A — Hugging Face Spaces  ← recommended
 
-Free tier sleeps after inactivity; the first request after sleep takes ~30s.
-That is acceptable for a portfolio link but mention it if a recruiter clicks.
+Free, no credit card, permanent public URL, works from any country.
 
-## B. Hugging Face Spaces (free, no card)
+### 1. Create the account
+https://huggingface.co/join — email + password, verify the email.
 
-1. Create a Space → SDK: **Docker** → blank.
-2. Copy this folder into the Space repo, or push:
-   ```bash
-   git remote add space https://huggingface.co/spaces/<user>/prior-auth
-   git push space main
-   ```
-3. In Space settings → **Variables and secrets** → add `OPENROUTER_API_KEY`.
-4. The Space exposes port 8000; the Dockerfile already binds it.
+### 2. Create an access token
+https://huggingface.co/settings/tokens → **New token** → type **Write** → copy it
+(starts with `hf_`). This is the password for `git push`.
 
-Public URL looks like `https://<user>-prior-auth.hf.space`.
+### 3. Create the Space
+https://huggingface.co/new-space
 
-## C. Local (for testing only)
+| field | value |
+|---|---|
+| Space name | `prior-auth` |
+| License | MIT |
+| SDK | **Docker** |
+| Docker template | **Blank** |
+| Hardware | CPU basic — free |
+| Visibility | **Public** |
+
+### 4. Add the API key as a secret
+Space → **Settings** → **Variables and secrets** → **New secret**
+
+- Name: `OPENROUTER_API_KEY`
+- Value: your `sk-or-v1-...` key
+
+### 5. Push the code
+Clone the Space (it already contains a `README.md` with the Docker metadata — keep
+it), then copy this project's files in:
+
+```bash
+cd ~/Documents
+git clone https://huggingface.co/spaces/<YOUR_HF_USER>/prior-auth hf-space
+cd hf-space
+cp -r ../prior-auth/api ../prior-auth/web ../prior-auth/Dockerfile \
+      ../prior-auth/requirements.txt ../prior-auth/.dockerignore .
+git add -A
+git commit -m "prior-auth extractor"
+git push          # username = HF username, password = the hf_ token
+```
+
+### 6. Wait, then open
+Build takes ~2–3 minutes. The URL is:
+
+```
+https://<YOUR_HF_USER>-prior-auth.hf.space
+```
+
+Free Spaces sleep after ~48h idle; the first request afterwards takes ~30s.
+
+**Why the port is 7860:** the Dockerfile defaults to 7860 because that is what
+Spaces routes to. Render overrides `PORT`, so the same image works there.
+
+---
+
+## Option B — Render
+
+Free tier, but needs a GitHub account and may ask for card verification.
+
+### 1. Accounts
+- GitHub: https://github.com/signup
+- Render: https://dashboard.render.com/register (sign in with GitHub)
+
+### 2. Push to GitHub
+```bash
+cd ~/Documents/prior-auth
+# create an empty repo first: https://github.com/new  (name: prior-auth)
+git remote add origin https://github.com/<YOUR_GH_USER>/prior-auth.git
+git branch -M main
+git push -u origin main
+```
+
+### 3. Deploy
+Render → **New** → **Blueprint** → select the repo → **Apply**.
+`render.yaml` is read automatically. When prompted, set `OPENROUTER_API_KEY`.
+
+URL: `https://prior-auth-extractor.onrender.com` (or the name Render assigns).
+
+Free instances sleep after 15 minutes idle; cold start is ~50s.
+
+---
+
+## Option C — local tunnel (demo only)
 
 ```bash
 uvicorn api.main:app --port 8000
+brew install cloudflared
+cloudflared tunnel --url http://localhost:8000
 ```
 
-For a temporary public URL, `cloudflared tunnel --url http://localhost:8000`
-(not installed on this machine; `brew install cloudflared`). The tunnel dies when
-the process stops, so it is fine for a live demo, wrong for an email link.
+Gives a public URL that dies when the process stops. Fine for a live demo,
+wrong for an email link.
 
 ---
 
 ## Post-deploy checklist
 
-- [ ] `GET /api/health` returns `{"ok": true, "cases": 23}`
+- [ ] `GET /api/health` → `{"ok": true, "cases": 23}`
 - [ ] `GET /` renders the page
-- [ ] run `case-01` end-to-end from the UI
-- [ ] `GET /api/evals` returns the summary (commit `api/evals/latest.json`)
+- [ ] run `case-01` from the UI end-to-end
+- [ ] `GET /api/evals` returns the summary
 - [ ] put the URL in `README.md` and in the email
 
-## What is verified locally
+## Verification status
 
 | | status |
 |---|---|
 | API boots, endpoints respond | ✅ verified with uvicorn |
 | 23 cases run end-to-end | ✅ verified via `api.evals.run` |
-| unit tests | ✅ 6 passed |
-| Docker build | ⚠️ not verified — Docker daemon was not running on the build machine |
-
-Start Docker Desktop before relying on the container path, or use option A/B
-which build from the same Dockerfile on the host's side.
+| unit + case tests | ✅ 11 passed |
+| `POST /api/run` over HTTP | ✅ verified |
+| Docker build | ⚠️ not verified — Docker daemon was not running here |
