@@ -96,14 +96,26 @@ uvicorn api.main:app --reload --port 8000
 
 ## Deploy
 
-```bash
-# Render (docker)
-render deploy            # uses render.yaml; set OPENROUTER_API_KEY in the dashboard
+Free, no credit card: push to GitHub, then Render → New → Blueprint → select the
+repo. `render.yaml` is read automatically; set `OPENROUTER_API_KEY` when prompted.
 
-# or any container host
-docker build -t prior-auth .
-docker run -p 8000:8000 -e OPENROUTER_API_KEY=... prior-auth
 ```
+https://prior-auth-extractor.onrender.com
+```
+
+Free instances sleep after 15 minutes idle and cold-start in ~50s.
+Full steps in [DEPLOY.md](DEPLOY.md).
+
+<details>
+<summary>Container build (any Docker host)</summary>
+
+```bash
+docker build -t prior-auth .
+docker run -p 8080:7860 -e OPENROUTER_API_KEY=... prior-auth
+```
+
+The Dockerfile binds `$PORT` (default 7860).
+</details>
 
 `GET /api/health` is the health check.
 
