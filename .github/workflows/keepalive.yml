@@ -1,0 +1,29 @@
+name: keepalive
+
+# Pings the deployed app so Render's free instance does not spin down.
+# Free on public repos. Note: GitHub scheduled workflows can be delayed, and
+# GitHub disables schedules after ~60 days of repository inactivity — if the
+# service matters, use an external pinger (UptimeRobot / cron-job.org) instead.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 min; the sleep threshold is 15
+  workflow_dispatch:
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping health endpoint
+        run: |
+          code=$(curl -sS -o /tmp/health.txt -w '%{http_code}' \
+            --max-time 90 --retry 2 --retry-delay 15 \
+            https://prior-auth.onrender.com/api/health || true)
+          echo "HTTP $code"
+          head -c 300 /tmp/health.txt || true
+          test "$code" = "200"
