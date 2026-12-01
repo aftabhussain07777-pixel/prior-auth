@@ -73,6 +73,38 @@ The URL dies with the process. Fine for a live demo, wrong for an email link.
 
 ---
 
+## Keepalive (free tier only)
+
+Render free instances sleep after 15 minutes without traffic. Ping before that
+threshold — 10 minutes, never 15, or you race the shutdown.
+
+**One-line cron (simplest):**
+
+```cron
+*/10 * * * * /usr/bin/curl -fsS --max-time 90 https://prior-auth.onrender.com/api/health >/dev/null 2>&1
+```
+
+**systemd (survives reboots, logs to journald):**
+
+```bash
+sudo git clone https://github.com/aftabhussain07777-pixel/prior-auth.git /opt/prior-auth
+sudo install -m 644 /opt/prior-auth/deploy/keepalive.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now keepalive
+journalctl -u keepalive -f
+```
+
+**Quota:** an always-on service uses ~744 instance hours in a 31-day month
+against Render's 750 free hours per workspace. It fits, with ~6h spare — so keep
+exactly one free service awake.
+
+The GitHub Actions workflow (`.github/workflows/keepalive.yml`) is an alternative
+for when you have no VPS. It is disabled when the VPS pinger is active; re-enable
+with `gh workflow enable keepalive`. GitHub cron can drift by several minutes and
+is disabled after ~60 days of repo inactivity, which is why the VPS is preferred.
+
+---
+
 ## Post-deploy checklist
 
 - [ ] `GET /api/health` → `{"ok": true, "cases": 23}`

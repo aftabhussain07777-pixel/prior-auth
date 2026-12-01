@@ -1,0 +1,23 @@
+[Unit]
+Description=Prior-auth keepalive (pings Render free instance every 10 min)
+Documentation=https://github.com/aftabhussain07777-pixel/prior-auth
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/prior-auth/scripts/keepalive.py --interval 600
+Restart=always
+RestartSec=30
+DynamicUser=yes
+
+# hardening — the script only needs outbound HTTPS and read access
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
