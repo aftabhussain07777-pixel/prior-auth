@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: prior-auth-extractor
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: baidu/ernie-5.5-flash-preview:free

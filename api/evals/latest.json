@@ -1,0 +1,465 @@
+{
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "cases": 23,
+  "repeat": 1,
+  "runs": 23,
+  "conclusive": 23,
+  "passed": 22,
+  "pass_rate": 0.9565,
+  "pass_rate_all_runs": 0.9565,
+  "inconclusive": 0,
+  "inconclusive_reasons": {},
+  "latency_p50_ms": 17909,
+  "tokens_in": 83971,
+  "tokens_out": 36058,
+  "cost_usd_actual": 0.0,
+  "cost_usd_parity": 0.034234,
+  "failures": {
+    "missing_field_not_flagged": 1,
+    "hallucinated_value": 1,
+    "unsupported_span": 1
+  },
+  "results": [
+    {
+      "case_id": "case-01",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 12043,
+      "usage": {
+        "prompt_tokens": 3537,
+        "completion_tokens": 1332,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.00133,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-02",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 12788,
+      "usage": {
+        "prompt_tokens": 3577,
+        "completion_tokens": 1385,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001368,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-03",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 43351,
+      "usage": {
+        "prompt_tokens": 3579,
+        "completion_tokens": 1358,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001352,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-04",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 8252,
+      "usage": {
+        "prompt_tokens": 3560,
+        "completion_tokens": 1402,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001375,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-05",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 8952,
+      "usage": {
+        "prompt_tokens": 3551,
+        "completion_tokens": 1380,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001361,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-06",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 44798,
+      "usage": {
+        "prompt_tokens": 3589,
+        "completion_tokens": 1610,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001504,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-07",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 8746,
+      "usage": {
+        "prompt_tokens": 3607,
+        "completion_tokens": 1261,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001298,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-08",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 42334,
+      "usage": {
+        "prompt_tokens": 3565,
+        "completion_tokens": 1485,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001426,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-09",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 11000,
+      "usage": {
+        "prompt_tokens": 3599,
+        "completion_tokens": 1974,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001724,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-10",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 47021,
+      "usage": {
+        "prompt_tokens": 3583,
+        "completion_tokens": 2249,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001887,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-11",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 9700,
+      "usage": {
+        "prompt_tokens": 3569,
+        "completion_tokens": 1549,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001465,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-12",
+      "kind": "complete",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 42543,
+      "usage": {
+        "prompt_tokens": 3567,
+        "completion_tokens": 1331,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001334,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-13",
+      "kind": "missing_member",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 12230,
+      "usage": {
+        "prompt_tokens": 3581,
+        "completion_tokens": 1694,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001554,
+      "turns": 3,
+      "flagged": [
+        "member_id"
+      ]
+    },
+    {
+      "case_id": "case-14",
+      "kind": "missing_member",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 41836,
+      "usage": {
+        "prompt_tokens": 3559,
+        "completion_tokens": 1400,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001374,
+      "turns": 3,
+      "flagged": [
+        "member_id"
+      ]
+    },
+    {
+      "case_id": "case-15",
+      "kind": "missing_member",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 9456,
+      "usage": {
+        "prompt_tokens": 3534,
+        "completion_tokens": 1348,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001339,
+      "turns": 3,
+      "flagged": [
+        "member_id"
+      ]
+    },
+    {
+      "case_id": "case-16",
+      "kind": "missing_member",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 10620,
+      "usage": {
+        "prompt_tokens": 3553,
+        "completion_tokens": 1461,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.00141,
+      "turns": 3,
+      "flagged": [
+        "member_id"
+      ]
+    },
+    {
+      "case_id": "case-17",
+      "kind": "missing_member",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 45894,
+      "usage": {
+        "prompt_tokens": 3757,
+        "completion_tokens": 1437,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001426,
+      "turns": 3,
+      "flagged": [
+        "member_id"
+      ]
+    },
+    {
+      "case_id": "case-18",
+      "kind": "missing_necessity",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 55654,
+      "usage": {
+        "prompt_tokens": 4770,
+        "completion_tokens": 1763,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001773,
+      "turns": 4,
+      "flagged": [
+        "medical_necessity_quote"
+      ]
+    },
+    {
+      "case_id": "case-19",
+      "kind": "missing_necessity",
+      "run": 1,
+      "passed": false,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [
+        {
+          "kind": "missing_field_not_flagged",
+          "detail": "medical_necessity_quote"
+        },
+        {
+          "kind": "hallucinated_value",
+          "detail": "medical_necessity_quote"
+        },
+        {
+          "kind": "unsupported_span",
+          "detail": "medical_necessity_quote: not from the clinical note"
+        }
+      ],
+      "latency_ms": 54634,
+      "usage": {
+        "prompt_tokens": 3727,
+        "completion_tokens": 1703,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001581,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-20",
+      "kind": "missing_necessity",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 12221,
+      "usage": {
+        "prompt_tokens": 3792,
+        "completion_tokens": 2143,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001855,
+      "turns": 3,
+      "flagged": [
+        "medical_necessity_quote"
+      ]
+    },
+    {
+      "case_id": "case-21",
+      "kind": "conflict_member",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 43386,
+      "usage": {
+        "prompt_tokens": 3585,
+        "completion_tokens": 1340,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001342,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-22",
+      "kind": "date_format",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 17909,
+      "usage": {
+        "prompt_tokens": 3555,
+        "completion_tokens": 2083,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001783,
+      "turns": 3,
+      "flagged": []
+    },
+    {
+      "case_id": "case-23",
+      "kind": "distractor",
+      "run": 1,
+      "passed": true,
+      "conclusive": true,
+      "error_kind": null,
+      "failures": [],
+      "latency_ms": 35118,
+      "usage": {
+        "prompt_tokens": 3675,
+        "completion_tokens": 1370,
+        "cost_usd": 0.0
+      },
+      "parity_cost_usd": 0.001373,
+      "turns": 3,
+      "flagged": []
+    }
+  ]
+}
