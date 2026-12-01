@@ -150,3 +150,8 @@ estimate. Actual measured cost is $0 on this model.
 - No auth, no multi-tenancy — it is a demo, not a product.
 - Span validity is necessary, not sufficient: a span can be real and still be the
   wrong evidence. The verifier subagent mitigates this; it does not eliminate it.
+- **The eval is single-run per case, so 22/23 is one sample, not a stable rate.**
+  case-19 is the flaky one: it failed in the recorded run and passed on a later
+  live run against the deployed instance. Run `--repeat 3` for variance before
+  quoting a percentage as if it were fixed. Reporting a single pass@1 as a
+  capability claim is exactly the mistake this project is meant to avoid.
