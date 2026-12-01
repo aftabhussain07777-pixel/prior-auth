@@ -5,7 +5,7 @@ it extracts six prior-authorization fields — and **every value must be backed 
 span that literally exists in the source**. Missing fields are flagged, never
 guessed. A verifier subagent re-checks every field before the response is returned.
 
-> Live demo: _pending deploy_ · Model: `baidu/ernie-5.5-flash-preview:free` via OpenRouter
+> **Live demo: https://prior-auth.onrender.com** · Model: `baidu/ernie-5.5-flash-preview:free` via OpenRouter
 
 ---
 
@@ -100,7 +100,7 @@ Free, no credit card: push to GitHub, then Render → New → Blueprint → sele
 repo. `render.yaml` is read automatically; set `OPENROUTER_API_KEY` when prompted.
 
 ```
-https://prior-auth-extractor.onrender.com
+https://prior-auth.onrender.com
 ```
 
 Free instances sleep after 15 minutes idle and cold-start in ~50s.
