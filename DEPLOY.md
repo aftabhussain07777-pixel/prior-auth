@@ -98,6 +98,26 @@ journalctl -u keepalive -f
 against Render's 750 free hours per workspace. It fits, with ~6h spare — so keep
 exactly one free service awake.
 
+### Running it locally (temporary)
+
+Until the VPS is wired up, the loop can run on a laptop. It dies if the machine
+sleeps for longer than the timer, so treat it as provisional.
+
+```bash
+cd ~/Documents/prior-auth
+mkdir -p .run
+nohup .venv/bin/python -u scripts/keepalive.py --interval 600 > .run/keepalive.log 2>&1 &
+```
+
+Check on it at any time — this reads the log and the process table, and warns if
+any gap between pings reaches the 15-minute threshold:
+
+```bash
+.venv/bin/python scripts/keepalive_status.py
+```
+
+Stop it with `pkill -f scripts/keepalive.py`. The log lives in `.run/` (gitignored).
+
 The GitHub Actions workflow (`.github/workflows/keepalive.yml`) is an alternative
 for when you have no VPS. It is disabled when the VPS pinger is active; re-enable
 with `gh workflow enable keepalive`. GitHub cron can drift by several minutes and
